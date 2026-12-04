@@ -13,6 +13,7 @@ Every event lasts 2.5 hours.
 
 import csv
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -21,6 +22,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(HERE, "data")
 OUT_FILE = os.path.join(DATA_DIR, "bradford_town.ics")
+STATE_FILE = os.path.join(DATA_DIR, "ics_state.json")   # remembers each event's version
 
 CAL_NAME = "Bradford Town FC"
 HOME_GROUND = "Bradford Town FC, Trowbridge Road, Bradford on Avon"  # check/edit
@@ -114,7 +116,7 @@ def as_bool(v):
     return str(v).strip().lower() in ("true", "1", "yes")
 
 
-def build_event(r, stamp):
+def build_event(r):
     if not r.get("date"):
         return None
     d = datetime.datetime.strptime(r["date"], "%Y-%m-%d").date()
@@ -152,7 +154,6 @@ def build_event(r, stamp):
     lines = [
         "BEGIN:VEVENT",
         "UID:" + uid,
-        "DTSTAMP:" + stamp,
         "DTSTART:" + start.strftime("%Y%m%dT%H%M%SZ"),
         "DTEND:" + end.strftime("%Y%m%dT%H%M%SZ"),
         "SUMMARY:" + esc(summary),
@@ -161,12 +162,21 @@ def build_event(r, stamp):
     if home:
         lines.append("LOCATION:" + esc(HOME_GROUND))
     lines.append("END:VEVENT")
-    return lines
+    return uid, lines
+
+
+def load_state():
+    try:
+        with open(STATE_FILE, encoding="utf-8") as f:
+            return json.load(f)
+    except (IOError, ValueError):
+        return {}
 
 
 def main():
     rows = load_rows()
-    stamp = "20260101T000000Z"   # fixed, so the file only changes when fixtures change
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    state = load_state()
 
     lines = [
         "BEGIN:VCALENDAR",
@@ -181,10 +191,28 @@ def main():
     ]
     count = 0
     for r in rows:
-        ev = build_event(r, stamp)
-        if ev:
-            lines.extend(ev)
-            count += 1
+        res = build_event(r)
+        if not res:
+            continue
+        uid, ev = res
+
+        # Version each event: bump SEQUENCE + timestamp only when its content changes,
+        # so calendar apps notice updates but the file is otherwise stable.
+        h = hashlib.md5("\n".join(ev).encode("utf-8")).hexdigest()
+        prev = state.get(uid)
+        if prev is None:
+            cur = {"hash": h, "seq": 1, "modified": now}
+        elif prev["hash"] != h:
+            cur = {"hash": h, "seq": prev["seq"] + 1, "modified": now}
+        else:
+            cur = prev
+        state[uid] = cur
+
+        ev[2:2] = ["DTSTAMP:" + cur["modified"],
+                   "LAST-MODIFIED:" + cur["modified"],
+                   "SEQUENCE:" + str(cur["seq"])]
+        lines.extend(ev)
+        count += 1
     lines.append("END:VCALENDAR")
 
     if count == 0:
@@ -195,6 +223,11 @@ def main():
     with open(tmp, "w", encoding="utf-8", newline="") as f:
         f.write("\r\n".join(fold(l) for l in lines) + "\r\n")
     os.replace(tmp, OUT_FILE)
+
+    with open(STATE_FILE + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(state, f, indent=1, sort_keys=True)
+    os.replace(STATE_FILE + ".tmp", STATE_FILE)
+
     print("Wrote {} events -> {}".format(count, OUT_FILE))
     return 0
 
