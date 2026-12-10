@@ -15,8 +15,13 @@
   "seq": 1
  },
  "hcc-4th-alcester-town-h@btfc-scraper": {
-  "hash": "8bc21634c995a8d9b608e5f518489f19",
-  "modified": "20261204T193432Z",
+  "hash": "0c2cc5e1d1f8a206b75bf485007e4d1c",
+  "modified": "20261210T212314Z",
+  "seq": 2
+ },
+ "hcc-qf-royal-wootton-bassett-town-a@btfc-scraper": {
+  "hash": "dcdf5cf50ec124f00a9dbeacbb0a06da",
+  "modified": "20261210T212314Z",
   "seq": 1
  },
  "hfc-chipping-sodbury-town-h@btfc-scraper": {
@@ -150,9 +155,9 @@
   "seq": 1
  },
  "hlpd-mangotsfield-united-h@btfc-scraper": {
-  "hash": "f9c8966fba2271d85ba3c22b4ea60ef8",
-  "modified": "20261204T193432Z",
-  "seq": 1
+  "hash": "b4125a464219246b25f6832907bd8634",
+  "modified": "20261210T212314Z",
+  "seq": 2
  },
  "hlpd-pershore-town-a@btfc-scraper": {
   "hash": "0682db535517f60464ebf40e28dfd1ac",
@@ -226,7 +231,7 @@
  },
  "wps-chippenham-town-a@btfc-scraper": {
   "hash": "57b417680c254b2ae03f43423429e8c9",
-  "modified": "20261209T132747Z",
-  "seq": 40
+  "modified": "20261210T212314Z",
+  "seq": 42
  }
 }

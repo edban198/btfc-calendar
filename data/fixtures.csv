@@ -26,7 +26,7 @@ date,date_text,competition,opponent,venue,result_raw,outcome,goals_for,goals_aga
 2026-11-21,Sat 21st,HLPD,Stourport Swifts,A,L 0-3,L,0,3,107,,True
 2026-11-28,Sat 28th,HLPD,Thornbury Town,H,W 3-0,W,3,0,101,OLD TIMERS,True
 2026-12-01,Tue 1st,WPS,Chippenham Town,A,L 1-8,L,1,8,158,,True
-2026-12-05,Sat 5th,HCC 4th,Alcester Town,H,,,,,,,False
+2026-12-05,Sat 5th,HCC 4th,Alcester Town,H,D 1-1*,,,,119,BTFC YOUTH U10s,False
 2026-12-12,Sat 12th,HLPD,Tuffley Rovers,A,,,,,,,False
 2026-12-19,Sat 19th,HLPD,Malmesbury Victoria,H,,,,,,,False
 2026-12-26,Sat 26th,HLPD,DEVIZES TOWN (K.O. 12:30pm),H,,,,,,,False
@@ -34,13 +34,14 @@ date,date_text,competition,opponent,venue,result_raw,outcome,goals_for,goals_aga
 2027-01-09,Sat 9th,HLPD,Droitwich Spa,A,,,,,,,False
 2027-01-16,Sat 16th,HLPD,Pershore Town,H,,,,,,,False
 2027-01-23,Sat 23rd,HLPD,Cinderford Town,A,,,,,,,False
-2027-01-30,Sat 30th,HLPD,Mangotsfield United,H,,,,,,,False
+2027-01-30,Sat 30th,HCC QF,Royal Wootton Bassett Town,A,,,,,,,False
 2027-02-06,Sat 6th,HLPD,Highworth Town,H,,,,,,,False
 2027-02-13,Sat 13th,HLPD,Royal Wootton Bassett Town,H,,,,,,,False
 2027-02-20,Sat 20th,HLPD,Mangotsfield United,A,,,,,,,False
 2027-02-27,Sat 27th,HLPD,Fairford Town,A,,,,,,,False
 2027-03-06,Sat 6th,HLPD,Cirencester Town,A,,,,,,,False
 2027-03-13,Sat 13th,HLPD,Westfields,A,,,,,,,False
+2027-03-20,Sat 20th,HLPD,Mangotsfield United,H,,,,,,,False
 2027-03-29,Mon 29th,HLPD,Devizes Town,A,,,,,,,False
 2027-04-03,Sat 3rd,HLPD,Hallen,H,,,,,,,False
 2027-04-10,Sat 10th,HLPD,Roman Glass St George,H,,,,,,,False
