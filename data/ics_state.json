@@ -210,9 +210,9 @@
   "seq": 1
  },
  "hlpd-tuffley-rovers-a@btfc-scraper": {
-  "hash": "9a5435e434d16ab8f9b06bb1792cb45a",
-  "modified": "20261204T193432Z",
-  "seq": 1
+  "hash": "7049af7b8fb67846398cd889db33fcbd",
+  "modified": "20261214T210004Z",
+  "seq": 2
  },
  "hlpd-tuffley-rovers-h@btfc-scraper": {
   "hash": "8b4df3f23ebc859aa91e9f3a40e92b6e",
@@ -231,7 +231,7 @@
  },
  "wps-chippenham-town-a@btfc-scraper": {
   "hash": "57b417680c254b2ae03f43423429e8c9",
-  "modified": "20261214T180004Z",
-  "seq": 104
+  "modified": "20261214T210004Z",
+  "seq": 106
  }
 }
