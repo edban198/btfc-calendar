@@ -155,9 +155,9 @@
   "seq": 1
  },
  "hlpd-mangotsfield-united-h@btfc-scraper": {
-  "hash": "b4125a464219246b25f6832907bd8634",
-  "modified": "20261210T212314Z",
-  "seq": 2
+  "hash": "6620aecc02c21e51c7a6a2327756b140",
+  "modified": "20261222T150003Z",
+  "seq": 3
  },
  "hlpd-pershore-town-a@btfc-scraper": {
   "hash": "0682db535517f60464ebf40e28dfd1ac",
@@ -231,7 +231,7 @@
  },
  "wps-chippenham-town-a@btfc-scraper": {
   "hash": "57b417680c254b2ae03f43423429e8c9",
-  "modified": "20261222T120004Z",
-  "seq": 226
+  "modified": "20261222T150003Z",
+  "seq": 228
  }
 }
