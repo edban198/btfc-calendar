@@ -145,9 +145,9 @@
   "seq": 1
  },
  "hlpd-malmesbury-victoria-h@btfc-scraper": {
-  "hash": "a80d2ac3f08339e8d00d0b059baf7ffa",
-  "modified": "20261204T193432Z",
-  "seq": 1
+  "hash": "c2cd37078d3c282727e6cf6b742ae97c",
+  "modified": "20261222T120004Z",
+  "seq": 2
  },
  "hlpd-mangotsfield-united-a@btfc-scraper": {
   "hash": "2a0a52d51811a2cf493504a71b8e927b",
@@ -231,7 +231,7 @@
  },
  "wps-chippenham-town-a@btfc-scraper": {
   "hash": "57b417680c254b2ae03f43423429e8c9",
-  "modified": "20261222T090002Z",
-  "seq": 224
+  "modified": "20261222T120004Z",
+  "seq": 226
  }
 }
